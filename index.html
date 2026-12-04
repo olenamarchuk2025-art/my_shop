@@ -3,174 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Космо-Магазин 2026</title>
+<title>🎄 Новогодний Магазин Чудес</title>
 <style>
 * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body { margin: 0; background: #0f172a; color: #f8fafc; }
+body {
+margin: 0;
+background: linear-gradient(180deg, #07192f 0%, #0f2d4a 55%, #163b5c 100%);
+color: #f8fafc;
+min-height: 100vh;
+overflow-x: hidden;
+position: relative;
+}
+
+/* Падающие снежинки */
+.snowflakes {
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+pointer-events: none;
+z-index: 999;
+overflow: hidden;
+}
+.snowflake {
+position: absolute;
+top: -10%;
+color: #ffffff;
+user-select: none;
+animation-name: fall, sway;
+animation-timing-function: linear, ease-in-out;
+animation-iteration-count: infinite, infinite;
+}
+@keyframes fall {
+0% { top: -10%; }
+100% { top: 105%; }
+}
+@keyframes sway {
+0%, 100% { transform: translateX(0px); }
+50% { transform: translateX(25px); }
+}
+
 header {
-background: #1e293b;
-padding: 20px;
+background: rgba(15, 23, 42, 0.85);
+backdrop-filter: blur(8px);
+padding: 16px 24px;
 display: flex;
+flex-wrap: wrap;
+gap: 12px;
 justify-content: space-between;
 align-items: center;
-border-bottom: 2px solid #38bdf8;
+border-bottom: 3px solid #ef4444;
 position: sticky;
 top: 0;
+z-index: 100;
 }
-h1 { margin: 0; font-size: 24px; color: #38bdf8; }
+h1 { margin: 0; font-size: 24px; color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+.music-btn {
+background: #ef4444;
+color: #ffffff;
+border: 2px solid #fca5a5;
+padding: 10px 16px;
+border-radius: 12px;
+font-weight: bold;
+font-size: 15px;
+cursor: pointer;
+transition: transform 0.15s;
+}
+.music-btn:hover { transform: scale(1.04); }
+
 .cart-btn {
-background: #38bdf8;
+background: #facc15;
 color: #0f172a;
 border: none;
 padding: 10px 18px;
-border-radius: 10px;
+border-radius: 12px;
 font-weight: bold;
 font-size: 16px;
 cursor: pointer;
+box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
 }
+
+.banner {
+max-width: 960px;
+margin: 24px auto 0;
+padding: 20px;
+text-align: center;
+background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(22, 163, 74, 0.25));
+border: 1px solid rgba(250, 204, 21, 0.4);
+border-radius: 18px;
+}
+.banner h2 { margin: 0 0 8px; color: #fde047; font-size: 22px; }
+.banner p { margin: 0; color: #e2e8f0; font-size: 16px; }
+
 .container {
 max-width: 960px;
-margin: 30px auto;
+margin: 26px auto;
 padding: 0 20px;
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 gap: 20px;
 }
 .card {
-background: #1e293b;
-border-radius: 16px;
+background: rgba(30, 41, 59, 0.88);
+border-radius: 18px;
 padding: 16px;
 text-align: center;
 border: 1px solid #334155;
-transition: transform 0.2s;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+transition: transform 0.2s, border-color 0.2s;
 }
-.card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+.card:hover { transform: translateY(-5px); border-color: #facc15; }
 .pic {
 width: 100%;
-height: 140px;
-background: #0f172a;
-border-radius: 12px;
+height: 145px;
+background: radial-gradient(circle, #1e3a5f 0%, #0f172a 100%);
+border-radius: 14px;
 display: flex;
 align-items: center;
 justify-content: center;
 margin-bottom: 12px;
 }
-.title { font-size: 18px; font-weight: bold; margin: 8px 0; }
-.price { font-size: 20px; color: #4ade80; font-weight: bold; margin-bottom: 12px; }
+.title { font-size: 18px; font-weight: bold; margin: 8px 0; color: #f8fafc; }
+.desc { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+.price { font-size: 21px; color: #4ade80; font-weight: bold; margin-bottom: 12px; }
 .buy-btn {
 width: 100%;
-background: #22c55e;
-color: #052e16;
+background: linear-gradient(90deg, #dc2626, #ef4444);
+color: #ffffff;
 border: none;
-padding: 10px;
-border-radius: 8px;
+padding: 11px;
+border-radius: 10px;
 font-weight: bold;
 font-size: 15px;
 cursor: pointer;
 }
-.buy-btn:hover { background: #4ade80; }
+.buy-btn:hover { background: linear-gradient(90deg, #b91c1c, #dc2626); }
+
 .cart-box {
 max-width: 960px;
 margin: 20px auto 50px;
-padding: 20px;
-background: #1e293b;
-border-radius: 16px;
-border: 1px solid #38bdf8;
+padding: 22px;
+background: rgba(15, 23, 42, 0.9);
+border-radius: 18px;
+border: 2px solid #22c55e;
 }
 .cart-item {
 display: flex;
 justify-content: space-between;
-padding: 8px 0;
+padding: 9px 0;
 border-bottom: 1px solid #334155;
 }
 .checkout-btn {
 margin-top: 15px;
-background: #f59e0b;
-color: #0f172a;
+background: #22c55e;
+color: #052e16;
 border: none;
-padding: 12px 24px;
-border-radius: 10px;
+padding: 13px 26px;
+border-radius: 12px;
 font-weight: bold;
 font-size: 16px;
 cursor: pointer;
 }
+.checkout-btn:hover { background: #4ade80; }
 </style>
 </head>
 <body>
 
+<!-- Контейнер для снежинок -->
+<div class="snowflakes" id="snow-container"></div>
+
 <header>
-<h1>🚀 Космо-Магазин</h1>
-<button class="cart-btn" onclick="scrollToCart()">🛒 Корзина: <span id="count">0</span></button>
+<h1>🎄 Новогодний Магазин Чудес</h1>
+<div class="header-actions">
+<button class="music-btn" id="music-toggle" onclick="toggleMusic()">🎵 Включить песню</button>
+<button class="cart-btn" onclick="scrollToCart()">🎁 Мешок подарков: <span id="count">0</span></button>
+</div>
 </header>
+
+<div style="padding: 0 20px;">
+<div class="banner">
+<h2>✨ С Наступающим Новым Годом! ✨</h2>
+<p>Выбирай волшебные подарки для друзей и семьи. Доставка на санях Деда Мороза — бесплатно!</p>
+</div>
+</div>
 
 <div class="container">
 <!-- Товар 1 -->
 <div class="card">
 <div class="pic">
-<svg width="90" height="90" viewBox="0 0 100 100">
-<circle cx="50" cy="50" r="40" fill="#38bdf8"/>
-<path d="M50 18 L62 65 L38 65 Z" fill="#f8fafc"/>
-<circle cx="50" cy="48" r="6" fill="#0f172a"/>
-<path d="M38 65 L30 78 L42 70 Z" fill="#ef4444"/>
-<path d="M62 65 L70 78 L58 70 Z" fill="#ef4444"/>
+<svg width="95" height="95" viewBox="0 0 100 100">
+<rect x="44" y="75" width="12" height="15" fill="#78350f"/>
+<polygon points="50,12 22,42 78,42" fill="#16a34a"/>
+<polygon points="50,28 18,60 82,60" fill="#22c55e"/>
+<polygon points="50,45 14,78 86,78" fill="#4ade80"/>
+<polygon points="50,5 53,12 60,12 54,17 56,24 50,19 44,24 46,17 40,12 47,12" fill="#facc15"/>
+<circle cx="42" cy="48" r="4" fill="#ef4444"/>
+<circle cx="60" cy="54" r="4" fill="#38bdf8"/>
+<circle cx="36" cy="68" r="4" fill="#facc15"/>
+<circle cx="64" cy="70" r="4" fill="#ef4444"/>
 </svg>
 </div>
-<div class="title">Мини-Ракета</div>
-<div class="price">500 ₽</div>
-<button class="buy-btn" onclick="addToCart('Мини-Ракета', 500)">В корзину</button>
+<div class="title">Волшебная Ёлочка</div>
+<div class="desc">Светится в темноте и пахнет мандаринами</div>
+<div class="price">450 Kč</div>
+<button class="buy-btn" onclick="addToCart('Волшебная Ёлочка', 450)">В мешок 🎁</button>
 </div>
 
 <!-- Товар 2 -->
 <div class="card">
 <div class="pic">
-<svg width="90" height="90" viewBox="0 0 100 100">
-<rect x="25" y="25" width="50" height="50" rx="12" fill="#a855f7"/>
-<circle cx="40" cy="45" r="6" fill="#f8fafc"/>
-<circle cx="60" cy="45" r="6" fill="#f8fafc"/>
-<rect x="38" y="60" width="24" height="5" rx="2" fill="#f8fafc"/>
-<line x1="50" y1="12" x2="50" y2="25" stroke="#f8fafc" stroke-width="4"/>
-<circle cx="50" cy="10" r="5" fill="#facc15"/>
+<svg width="95" height="95" viewBox="0 0 100 100">
+<rect x="22" y="38" width="56" height="48" rx="6" fill="#ef4444"/>
+<rect x="45" y="38" width="10" height="48" fill="#facc15"/>
+<rect x="18" y="30" width="64" height="12" rx="4" fill="#dc2626"/>
+<rect x="45" y="30" width="10" height="12" fill="#fde047"/>
+<path d="M50 30 C35 12, 22 25, 45 30" fill="none" stroke="#facc15" stroke-width="5"/>
+<path d="M50 30 C65 12, 78 25, 55 30" fill="none" stroke="#facc15" stroke-width="5"/>
 </svg>
 </div>
-<div class="title">Робот-Помощник</div>
-<div class="price">1200 ₽</div>
-<button class="buy-btn" onclick="addToCart('Робот-Помощник', 1200)">В корзину</button>
+<div class="title">Секретный Бокс</div>
+<div class="desc">Внутри сладости, игрушки и сюрприз</div>
+<div class="price">690 Kč</div>
+<button class="buy-btn" onclick="addToCart('Секретный Бокс', 690)">В мешок 🎁</button>
 </div>
 
 <!-- Товар 3 -->
 <div class="card">
 <div class="pic">
-<svg width="90" height="90" viewBox="0 0 100 100">
-<circle cx="50" cy="50" r="26" fill="#f59e0b"/>
-<ellipse cx="50" cy="50" rx="44" ry="12" fill="none" stroke="#fde047" stroke-width="5" transform="rotate(-20 50 50)"/>
+<svg width="95" height="95" viewBox="0 0 100 100">
+<circle cx="50" cy="68" r="22" fill="#f8fafc"/>
+<circle cx="50" cy="38" r="15" fill="#f8fafc"/>
+<circle cx="45" cy="35" r="2.5" fill="#0f172a"/>
+<circle cx="55" cy="35" r="2.5" fill="#0f172a"/>
+<polygon points="50,38 64,41 50,43" fill="#f97316"/>
+<rect x="36" y="49" width="28" height="6" rx="3" fill="#ef4444"/>
+<rect x="38" y="14" width="24" height="12" fill="#1e293b"/>
+<rect x="32" y="24" width="36" height="4" fill="#ef4444"/>
 </svg>
 </div>
-<div class="title">Карманная Планета</div>
-<div class="price">850 ₽</div>
-<button class="buy-btn" onclick="addToCart('Карманная Планета', 850)">В корзину</button>
+<div class="title">Весёлый Снеговик</div>
+<div class="desc">Не тает даже дома и рассказывает сказки</div>
+<div class="price">320 Kč</div>
+<button class="buy-btn" onclick="addToCart('Весёлый Снеговик', 320)">В мешок 🎁</button>
 </div>
 
 <!-- Товар 4 -->
 <div class="card">
 <div class="pic">
-<svg width="90" height="90" viewBox="0 0 100 100">
-<polygon points="50,15 61,39 87,42 68,60 73,86 50,73 27,86 32,60 13,42 39,39" fill="#facc15"/>
+<svg width="95" height="95" viewBox="0 0 100 100">
+<circle cx="50" cy="28" r="14" fill="#b45309"/>
+<rect x="36" y="40" width="28" height="32" rx="10" fill="#b45309"/>
+<rect x="20" y="44" width="60" height="10" rx="5" fill="#b45309"/>
+<rect x="38" y="66" width="10" height="20" rx="5" fill="#b45309"/>
+<rect x="52" y="66" width="10" height="20" rx="5" fill="#b45309"/>
+<circle cx="45" cy="26" r="2.5" fill="#ffffff"/>
+<circle cx="55" cy="26" r="2.5" fill="#ffffff"/>
+<path d="M44 32 Q50 37 56 32" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="3" fill="#ef4444"/>
+<circle cx="50" cy="60" r="3" fill="#22c55e"/>
 </svg>
 </div>
-<div class="title">Звезда Удачи</div>
-<div class="price">300 ₽</div>
-<button class="buy-btn" onclick="addToCart('Звезда Удачи', 300)">В корзину</button>
+<div class="title">Пряничный Друг</div>
+<div class="desc">Свежий имбирный пряник с глазурью</div>
+<div class="price">150 Kč</div>
+<button class="buy-btn" onclick="addToCart('Пряничный Друг', 150)">В мешок 🎁</button>
 </div>
 </div>
 
+<div style="padding: 0 20px;">
 <div class="cart-box" id="cart-section">
-<h2>🛒 Твоя корзина</h2>
-<div id="cart-list">Пока пусто. Нажми «В корзину» у любого товара!</div>
-<h3>Итого: <span id="total">0</span> ₽</h3>
-<button class="checkout-btn" onclick="checkout()">Оформить покупку</button>
+<h2>🎅 Твой мешок с подарками</h2>
+<div id="cart-list">Мешок пока пуст. Выбери подарки выше!</div>
+<h3>Итого: <span id="total">0</span> Kč</h3>
+<button class="checkout-btn" onclick="checkout()">Отправить письмо Деду Морозу 🎄</button>
+</div>
 </div>
 
 <script>
+// 1. Генерация падающих снежинок
+const snowContainer = document.getElementById('snow-container');
+const flakes = ['❄', '❅', '❆', '•'];
+for (let i = 0; i < 35; i++) {
+const flake = document.createElement('div');
+flake.className = 'snowflake';
+flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+flake.style.left = Math.random() * 100 + 'vw';
+flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+flake.style.opacity = Math.random() * 0.7 + 0.3;
+flake.style.animationDuration = (Math.random() * 6 + 5) + 's, ' + (Math.random() * 3 + 2) + 's';
+flake.style.animationDelay = (Math.random() * 5) + 's';
+snowContainer.appendChild(flake);
+}
+
+// 2. Логика корзины (в чешских кронах Kč)
 let cart = [];
 let total = 0;
 
@@ -178,6 +303,9 @@ function addToCart(name, price) {
 cart.push({ name, price });
 total += price;
 renderCart();
+if (!isPlaying && !userStoppedMusic) {
+startMusic();
+}
 }
 
 function renderCart() {
@@ -185,11 +313,11 @@ document.getElementById('count').innerText = cart.length;
 document.getElementById('total').innerText = total;
 const list = document.getElementById('cart-list');
 if (cart.length === 0) {
-list.innerHTML = 'Пока пусто. Нажми «В корзину» у любого товара!';
+list.innerHTML = 'Мешок пока пуст. Выбери подарки выше!';
 return;
 }
 list.innerHTML = cart.map((item, idx) =>
-`<div class="cart-item"><span>${idx + 1}. ${item.name}</span><b>${item.price} ₽</b></div>`
+`<div class="cart-item"><span>${idx + 1}. ${item.name}</span><b>${item.price} Kč</b></div>`
 ).join('');
 }
 
@@ -199,13 +327,79 @@ document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' });
 
 function checkout() {
 if (cart.length === 0) {
-alert('Сначала добавь хотя бы один товар в корзину!');
+alert('🎄 Сначала положи хотя бы один подарок в мешок!');
 return;
 }
-alert('🎉 Заказ оформлен на сумму ' + total + ' ₽! Спасибо за покупку!');
+alert('🎅 Ура! Заказ на сумму ' + total + ' Kč принят! Сани Деда Мороза уже вылетают к тебе! ✨');
 cart = [];
 total = 0;
 renderCart();
+}
+
+// 3. Встроенная новогодняя мелодия (Jingle Bells)
+let audioCtx = null;
+let isPlaying = false;
+let userStoppedMusic = false;
+let melodyTimer = null;
+
+const notes = {
+'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23,
+'G4': 392.00, 'A4': 440.00
+};
+
+const jingleBells = [
+['E4', 0.25], ['E4', 0.25], ['E4', 0.5],
+['E4', 0.25], ['E4', 0.25], ['E4', 0.5],
+['E4', 0.25], ['G4', 0.25], ['C4', 0.35], ['D4', 0.15], ['E4', 0.8],
+['F4', 0.25], ['F4', 0.25], ['F4', 0.35], ['F4', 0.15],
+['F4', 0.25], ['E4', 0.25], ['E4', 0.25], ['E4', 0.25],
+['E4', 0.25], ['D4', 0.25], ['D4', 0.25], ['E4', 0.25], ['D4', 0.5], ['G4', 0.5]
+];
+
+function playMelodyLoop() {
+if (!isPlaying) return;
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let time = audioCtx.currentTime;
+let totalDuration = 0;
+
+jingleBells.forEach(([note, dur]) => {
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(notes[note], time);
+gain.gain.setValueAtTime(0.08, time);
+gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.9);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(time);
+osc.stop(time + dur * 0.95);
+time += dur;
+totalDuration += dur;
+});
+
+melodyTimer = setTimeout(playMelodyLoop, (totalDuration + 0.4) * 1000);
+}
+
+function startMusic() {
+isPlaying = true;
+document.getElementById('music-toggle').innerText = '⏸ Пауза песни';
+playMelodyLoop();
+}
+
+function stopMusic() {
+isPlaying = false;
+clearTimeout(melodyTimer);
+document.getElementById('music-toggle').innerText = '🎵 Включить песню';
+}
+
+function toggleMusic() {
+if (isPlaying) {
+userStoppedMusic = true;
+stopMusic();
+} else {
+userStoppedMusic = false;
+startMusic();
+}
 }
 </script>
 
